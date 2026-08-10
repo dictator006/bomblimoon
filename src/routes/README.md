@@ -20,3 +20,56 @@ is `src/routes/__root.tsx`.
 
 `routeTree.gen.ts` is auto-generated. Don't edit it by hand.
 Test Cloudflare deployment
+## Cloudflare Workers Deployment
+
+This project is configured for deployment on Cloudflare Workers.
+
+### Build
+
+```bash
+bun run build
+```
+
+### Deploy
+
+```bash
+npx wrangler deploy
+```
+
+### Production Requirements
+
+* Production branch: `main`
+* Build command: `bun run build`
+* Deploy command: `npx wrangler deploy`
+* Root directory: `/`
+* Supabase URL and Publishable Key must be configured as Cloudflare environment variables.
+* Do not hardcode Supabase credentials or secrets in the source code.
+* The application must work correctly on the production domain.
+* The `/` route must load correctly in Cloudflare Workers.
+* All TanStack Start file-based routes must remain compatible with Cloudflare Workers.
+* `src/routes/routeTree.gen.ts` is automatically generated and must not be edited manually.
+
+### Production Testing
+
+Before deploying a new version, verify:
+
+1. `bun run build` completes successfully.
+2. Supabase connection works in production.
+3. The homepage `/` loads correctly.
+4. Admin panel loads correctly.
+5. Dynamic data from Supabase is displayed correctly.
+6. No runtime errors occur in Cloudflare Workers.
+7. Environment variables are available in the production Worker.
+
+### Supabase
+
+The application uses Supabase for database and authentication.
+
+Required environment variables:
+
+```text
+SUPABASE_URL
+SUPABASE_PUBLISHABLE_KEY
+```
+
+Never commit private API keys, service-role keys, or other secrets to GitHub.
