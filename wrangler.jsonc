@@ -13,19 +13,4 @@
       "invocation_logs": true
     }
   }
-}{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bomblimoon",
-  "compatibility_date": "2026-08-10",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "nodejs_compat_populate_process_env"
-  ],
-  "observability": {
-    "enabled": true,
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true
-    }
-  }
 }
